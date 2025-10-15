@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Staff Dashboard</h2>
+<div class="grid three">
+  <a class="card link" href="{{ url_for('staff_orders') }}"><h3>Approve Orders / Assign Courier</h3></a>
+  <a class="card link" href="{{ url_for('staff_inventory') }}"><h3>View Inventory</h3></a>
+  <a class="card link" href="{{ url_for('staff_shipments') }}"><h3>Update Shipment Status</h3></a>
+</div>
+{% endblock %}

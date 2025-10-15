@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Remove Staff Account</h2>
+
+<!-- ==== Staff Table ==== -->
+<section class="card mt">
+  <h3>All Staff Accounts</h3>
+  {% if users %}
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.acc_id }}</td>
+        <td>{{ u.acc_name }}</td>
+        <td>{{ u.acc_email }}</td>
+        <td>{{ u.acc_status }}</td>
+        <td>
+          <button class="btn danger small" onclick="openRemoveStaffModal('{{ u.acc_id }}', '{{ u.acc_email }}')">
+            Remove
+          </button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No staff accounts found.</p>
+  {% endif %}
+</section>
+
+{% if message %}
+<p class="muted mt">{{ message }}</p>
+{% endif %}
+
+<!-- ==== Remove Staff Modal (same design as warehouse modal) ==== -->
+<div id="modal-remove-staff" class="modal-overlay" style="display:none">
+  <div class="modal card pop">
+    <h3>Remove Staff Account?</h3>
+    <p class="muted">
+      This action will permanently remove the selected staff account.
+      Make sure there are no active assignments before deleting.
+    </p>
+    <form id="remove-staff-form" method="post" class="form inline mt">
+      <input type="hidden" name="email" id="remove-staff-email">
+      <button class="btn danger" type="submit">Remove</button>
+      <button class="btn secondary" type="button" onclick="closeRemoveStaffModal()">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function openRemoveStaffModal(id, email) {
+  document.getElementById('remove-staff-email').value = email;
+  document.getElementById('modal-remove-staff').style.display = 'flex';
+}
+
+function closeRemoveStaffModal() {
+  document.getElementById('modal-remove-staff').style.display = 'none';
+}
+</script>
+{% endblock %}

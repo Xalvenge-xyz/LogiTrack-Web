@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Approved/Delivered Orders (Inventory)</h2>
+{% if message %}<div class="alert mt">{{ message }}</div>{% endif %}
+{% if error %}<div class="alert error mt">{{ error }}</div>{% endif %}
+<form method="get" class="form inline" style="margin:.5rem 0 1rem 0">
+  <label>Warehouse
+    <select name="warehouse_id" onchange="this.form.submit()">
+      <option value="">All</option>
+      {% for w in warehouses %}
+        <option value="{{ w.warehouse_id }}" {% if selected_wid == w.warehouse_id %}selected{% endif %}>{{ w.warehouse_name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <noscript><button class="btn small" type="submit">Apply</button></noscript>
+</form>
+{% if inventory %}
+<section class="card mb">
+<div class = "table-container">
+<table>
+  <thead><tr><th>Order ID</th><th>Tracking</th><th>Warehouse</th><th>Product</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for r in inventory %}
+    <tr>
+      <td>{{ r["OrderID"] }}</td>
+      <td>{{ r["Tracking"] }}</td>
+      <td>{{ r["Warehouse"] or ('#'+(r["WarehouseID"]|string)) }}</td>
+      <td>{{ r["Product"] }}</td>
+      <td>{{ r["Time"] }}</td>
+      <td>{{ r["Status"] }}</td>
+      <td>
+        {% if r["Status"] == 'Delivered' %}
+        <button class="btn danger small" type="button" data-order-id="{{ r['OrderID'] }}" onclick="openDeleteOrderModal(this)">Remove</button>
+        {% else %}
+        <span class="muted tiny">Only Delivered can be removed</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+</section>
+{% else %}
+<p class="muted">No approved orders.</p>
+{% endif %}
+
+<!-- Delete Order Modal -->
+<div id="modal-delete-order" class="modal-overlay" style="display:none">
+  <div class="modal card pop">
+    <h3>Delete delivered order?</h3>
+    <p class="muted">This will also delete any shipments linked to this order.</p>
+    <form id="delete-order-form" method="post" class="form inline mt">
+      <input type="hidden" name="order_id" id="delete-order-id">
+      <button class="btn danger" type="submit">Delete</button>
+      <button class="btn secondary" type="button" onclick="closeDeleteOrderModal()">Cancel</button>
+    </form>
+  </div>
+</div>
+<script>
+  function openDeleteOrderModal(btn){
+    const id = btn.getAttribute('data-order-id');
+    document.getElementById('delete-order-id').value = id;
+    document.getElementById('modal-delete-order').style.display = 'flex';
+  }
+  function closeDeleteOrderModal(){
+    document.getElementById('modal-delete-order').style.display = 'none';
+  }
+  document.getElementById('modal-delete-order').addEventListener('click', function(e){
+    if(e.target === this) closeDeleteOrderModal();
+  });
+</script>
+{% endblock %}

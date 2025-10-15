@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Pending Staff Accounts</h2>
+{% if pending %}
+<section class="card mb">
+<div class = "table-container">
+<table>
+  <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for a in pending %}
+    <tr>
+      <td>{{ a.acc_id }}</td>
+      <td>{{ a.acc_name }}</td>
+      <td>{{ a.acc_email }}</td>
+      <td>
+        <form method="post" class="inline">
+          <input type="hidden" name="acc_id" value="{{ a.acc_id }}">
+          <button class="btn small" type="submit">Approve</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+</section>
+{% else %}
+<p class="muted">No pending staff accounts.</p>
+{% endif %}
+{% endblock %}

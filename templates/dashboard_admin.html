@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="grid three">
+  <a class="card link" href="{{ url_for('admin_approvals') }}"><h3>Approve Staff</h3></a>
+  <a class="card link" href="{{ url_for('admin_remove_staff') }}"><h3>Remove Staff</h3></a>
+  <a class="card link" href="{{ url_for('admin_warehouses') }}"><h3>Manage Warehouses</h3></a>
+  <a class="card link" href="{{ url_for('admin_inventory') }}"><h3>Warehouse Inventory</h3></a>
+  <a class="card link" href="{{ url_for('admin_shipments') }}"><h3>Shipment Logs</h3></a>
+  <a class="card link" href="{{ url_for('admin_staff_logs') }}"><h3>Staff Activity Logs</h3></a>
+</div>
+{% endblock %}

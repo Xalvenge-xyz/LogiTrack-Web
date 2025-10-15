@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Warehouses</h2>
+{% if message %}<div class="alert mt">{{ message }}</div>{% endif %}
+{% if error %}<div class="alert error mt">{{ error }}</div>{% endif %}
+<section class="card">
+  <h3>Add Warehouse</h3>
+  <form method="post" class="form grid two">
+    <input type="hidden" name="action" value="add">
+    <label>Name<input required name="name"></label>
+    <label>Location<input required name="location"></label>
+    <div class="col-span-2"><button class="btn" type="submit">Add</button></div>
+  </form>
+</section>
+<section class="card mt">
+  <h3>Existing</h3>
+  {% if warehouses %}
+  <div class = "table-container">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Location</th><th>Status</th><th>Orders</th><th>Shipments</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for w in warehouses %}
+      <tr>
+        <td>{{ w.warehouse_id }}</td>
+        <td>
+          <input name="name" value="{{ w.warehouse_name }}" style="max-width:180px" form="f{{ w.warehouse_id }}">
+        </td>
+        <td>
+          <input name="location" value="{{ w.warehouse_location }}" style="max-width:180px" form="f{{ w.warehouse_id }}">
+        </td>
+        <td>{{ w.warehouse_status }}</td>
+        <td>{{ w.orders_count }}</td>
+        <td>{{ w.shipments_count }}</td>
+        <td>
+          {% if w.warehouse_status == 'Active' %}
+          <form method="post" class="inline">
+            <input type="hidden" name="action" value="deactivate">
+            <input type="hidden" name="warehouse_id" value="{{ w.warehouse_id }}">
+            <button class="btn secondary small" type="submit">Deactivate</button>
+          </form>
+          {% else %}
+          <form method="post" class="inline">
+            <input type="hidden" name="action" value="activate">
+            <input type="hidden" name="warehouse_id" value="{{ w.warehouse_id }}">
+            <button class="btn small" type="submit">Activate</button>
+          </form>
+          {% endif %}
+          <button class="btn danger small" type="button" data-wid="{{ w.warehouse_id }}" onclick="openRemoveWarehouseModal(this)">Remove</button>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}<p class="muted">No warehouses yet.</p>{% endif %}
+</section>
+
+<!-- Remove Warehouse Modal -->
+<div id="modal-remove-wh" class="modal-overlay" style="display:none">
+  <div class="modal card pop">
+    <h3>Remove warehouse?</h3>
+    <p class="muted">If orders/shipments reference this, it will be kept Inactive. Delete Delivered orders first to fully remove.</p>
+    <form id="remove-wh-form" method="post" class="form inline mt">
+      <input type="hidden" name="action" value="remove">
+      <input type="hidden" name="warehouse_id" id="remove-wh-id">
+      <button class="btn danger" type="submit">Remove</button>
+      <button class="btn secondary" type="button" onclick="closeRemoveWarehouseModal()">Cancel</button>
+    </form>
+  </div>
+</div>
+<script>
+  function openRemoveWarehouseModal(btn){
+    const id = btn.getAttribute('data-wid');
+    document.getElementById('remove-wh-id').value = id;
+    document.getElementById('modal-remove-wh').style.display = 'flex';
+  }
+  function closeRemoveWarehouseModal(){
+    document.getElementById('modal-remove-wh').style.display = 'none';
+  }
+  document.getElementById('modal-remove-wh').addEventListener('click', function(e){
+    if(e.target === this) closeRemoveWarehouseModal();
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="body"> Super Admin Dashboard</h2>
+<div class="grid three mt">
+  <a class="card" href="{{ url_for('superadmin_add') }}"><h3>Add Super Admin</h3></a>
+  <a class="card" href="{{ url_for('superadmin_approvals') }}"><h3>Approve / Reject Admins</h3></a>
+  <a class="card" href="{{ url_for('superadmin_manage') }}"><h3>Manage Staff/Admin Accounts</h3></a>
+  <a class="card" href="{{ url_for('superadmin_logs') }}"><h3>System Logs</h3></a>
+  <a class="card" href="{{ url_for('superadmin_track', view='orders') }}"><h3>Track Orders / Inventory / Shipments</h3></a>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tracking</h2>
+<div class="subnav mt">
+  <a class="btn secondary" href="{{ url_for('superadmin_track', view='orders') }}">Orders</a>
+  <a class="btn secondary" href="{{ url_for('superadmin_track', view='inventory') }}">Inventory</a>
+  <a class="btn secondary" href="{{ url_for('superadmin_track', view='shipments') }}">Shipments</a>
+</div>
+<section class="card mt">
+  {% if view == 'orders' %}
+    <h3>All Customer Orders</h3>
+    {% if rows %}
+    <table>
+      <thead><tr><th>Order ID</th><th>Customer</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr><td>{{ r.order_id }}</td><td>{{ r.customer_name }}</td><td>{{ r.status }}</td><td>{{ r.order_date }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">No orders.</p>{% endif %}
+  {% elif view == 'inventory' %}
+    <h3>Warehouse Inventory (Approved Orders)</h3>
+    {% if rows %}
+    <table>
+      <thead><tr><th>Order ID</th><th>Warehouse ID</th><th>Product</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr><td>{{ r['OrderID'] }}</td><td>{{ r['WarehouseID'] }}</td><td>{{ r['Product'] }}</td><td>{{ r['Time'] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">No approved orders.</p>{% endif %}
+  {% elif view == 'shipments' %}
+    <h3>Shipments</h3>
+    {% if rows %}
+    <table>
+      <thead><tr><th>Shipment ID</th><th>Courier</th><th>Status</th><th>Location</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr><td>{{ r['shipment_id'] }}</td><td>{{ r['Courier'] }}</td><td>{{ r['Status'] }}</td><td>{{ r['Location'] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">No shipments.</p>{% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="auth-card card pop auth-page">
+  <h2 class="body">Login</h2>
+  <div class="segment">
+    <input type="radio" name="user_type" id="ut-customer" value="customer" checked>
+    <label for="ut-customer">Customer</label>
+    <input type="radio" name="user_type" id="ut-staff" value="staff">
+    <label for="ut-staff">Staff</label>
+  </div>
+
+  <div id="staff-roles" class="segment sub hidden">
+    <input type="radio" name="role" id="r-staff" value="Staff" checked>
+    <label for="r-staff">Staff</label>
+    <input type="radio" name="role" id="r-admin" value="Admin">
+    <label for="r-admin">Admin</label>
+    <input type="radio" name="role" id="r-super" value="Super Admin">
+    <label for="r-super">Super Admin</label>
+  </div>
+
+  <form method="post" class="form grid one" id="login-form">
+    <input type="hidden" name="user_type" id="user_type" value="customer">
+    <input type="hidden" name="role" id="role" value="Customer">
+    <label>Email<input required type="email" name="email" autocomplete="username"></label>
+    <label>Password<input required type="password" name="password" autocomplete="current-password"></label>
+    <button class="btn wide" type="submit">Continue</button>
+  </form>
+  <div class="mt" style="display:flex;gap:.5rem;flex-wrap:wrap">
+    <a class="btn secondary" href="{{ url_for('register_customer') }}">Create Customer Account</a>
+    <a class="btn secondary" href="{{ url_for('register_staff') }}">Register Staff/Admin</a>
+  </div>
+  <p></p>
+  <!-- <p class="muted tiny">Default Super Admin: superadmin@local / admin123</p> -->
+</section>
+<script>
+  const utCustomer = document.getElementById('ut-customer');
+  const utStaff = document.getElementById('ut-staff');
+  const staffRoles = document.getElementById('staff-roles');
+  const hiddenUserType = document.getElementById('user_type');
+  const hiddenRole = document.getElementById('role');
+  const roleInputs = ['r-staff','r-admin','r-super'].map(id=>document.getElementById(id));
+
+  function sync() {
+    if (utStaff.checked) {
+      staffRoles.classList.remove('hidden');
+      hiddenUserType.value = 'staff';
+      const checked = roleInputs.find(r=>r.checked);
+      hiddenRole.value = checked ? checked.value : 'Staff';
+    } else {
+      staffRoles.classList.add('hidden');
+      hiddenUserType.value = 'customer';
+      hiddenRole.value = 'Customer';
+    }
+  }
+  [utCustomer, utStaff, ...roleInputs].forEach(el=>el.addEventListener('change', sync));
+  sync();
+</script>
+{% endblock %}

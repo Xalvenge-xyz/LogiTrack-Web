@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Staff / Admin Registration</h2>
+<form method="post" class="form">
+  <label>Full Name<input required name="name"></label>
+  <label>Email<input required type="email" name="email"></label>
+  <label>Contact<input name="contact"></label>
+  <label>Password<input required type="password" name="password"></label>
+  <label>Role
+    <select name="role">
+      <option value="Staff">Staff</option>
+      <option value="Admin">Admin</option>
+    </select>
+  </label>
+  <button class="btn" type="submit">Submit</button>
+</form>
+<p class="muted">Accounts require approval. Admins are approved by a Super Admin; Staff by an Admin.</p>
+{% endblock %}

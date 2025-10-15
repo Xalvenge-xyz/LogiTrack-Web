@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Staff/Admin Accounts</h2>
+<section class="card mt">
+  <h3>All Accounts</h3>
+  {% if accounts %}
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for u in accounts %}
+      <tr>
+        <td>{{ u.acc_id }}</td><td>{{ u.acc_name }}</td><td>{{ u.acc_email }}</td><td>{{ u.acc_role }}</td><td>{{ u.acc_status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No accounts found.</p>{% endif %}
+</section>
+<section class="grid two mt">
+  <div class="card">
+    <h3>Add Staff/Admin</h3>
+    <form method="post" class="form">
+      <input type="hidden" name="action" value="add">
+      <label>Full Name<input required name="name"></label>
+      <label>Email<input required type="email" name="email"></label>
+      <label>Password<input required type="password" name="password"></label>
+      <label>Contact<input name="contact"></label>
+      <label>Role
+        <select name="role">
+          <option value="Staff">Staff</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Add Account</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>Remove Staff/Admin</h3>
+    <form method="post" class="form" onsubmit="return confirm('Remove this account?');">
+      <input type="hidden" name="action" value="remove">
+      <label>Account Email<input required type="email" name="email"></label>
+      <button class="btn danger" type="submit">Remove</button>
+    </form>
+  </div>
+</section>
+{% if message %}<div class="alert mt">{{ message }}</div>{% endif %}
+{% if error %}<div class="alert error mt">{{ error }}</div>{% endif %}
+{% endblock %}

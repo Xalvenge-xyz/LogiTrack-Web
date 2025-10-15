@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Customer Registration</h2>
+<form method="post" class="form">
+  <label>Full Name<input required name="name"></label>
+  <label>Email<input required type="email" name="email"></label>
+  <label>Contact<input name="contact"></label>
+  <label>Password<input required type="password" name="password"></label>
+  <button class="btn" type="submit">Create Account</button>
+</form>
+{% endblock %}

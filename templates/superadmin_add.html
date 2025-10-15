@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Another Super Admin</h2>
+<form method="POST">
+  <label>Name:</label>
+  <input type="text" name="name" required><br><br>
+
+  <label>Email:</label>
+  <input type="email" name="email" required><br><br>
+
+  <label>Password:</label>
+  <input type="password" name="password" required><br><br>
+
+  <input type="submit" value="Add Super Admin">
+</form>
+
+{% if message %}
+  <p style="color:#38bdf8;">{{ message }}</p>
+{% endif %}
+{% endblock %}

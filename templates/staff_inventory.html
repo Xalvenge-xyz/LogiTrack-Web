@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Approved Orders (Inventory)</h2>
+{% if inventory %}
+<section class="card mb">
+<div class = "table-container">
+<table>
+  <thead><tr><th>Order ID</th><th>Warehouse ID</th><th>Product</th><th>Date</th></tr></thead>
+  <tbody>
+    {% for r in inventory %}
+    <tr>
+      <td>{{ r["OrderID"] }}</td>
+      <td>{{ r["WarehouseID"] }}</td>
+      <td>{{ r["Product"] }}</td>
+      <td>{{ r["Time"] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+</section>
+{% else %}
+<p class="muted">No approved orders.</p>
+{% endif %}
+{% endblock %}

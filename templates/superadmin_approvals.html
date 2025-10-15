@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Pending Admin Accounts</h2>
+{% if pending %}
+<table>
+  <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Approve</th><th>Reject</th></tr></thead>
+  <tbody>
+    {% for a in pending %}
+    <tr>
+      <td>{{ a.acc_id }}</td>
+      <td>{{ a.acc_name }}</td>
+      <td>{{ a.acc_email }}</td>
+      <td>
+        <form method="post" class="inline">
+          <input type="hidden" name="acc_id" value="{{ a.acc_id }}">
+          <input type="hidden" name="action" value="approve">
+          <button class="btn small" type="submit">Approve</button>
+        </form>
+      </td>
+      <td>
+        <form method="post" class="inline" onsubmit="return confirm('Reject this admin?');">
+          <input type="hidden" name="acc_id" value="{{ a.acc_id }}">
+          <input type="hidden" name="action" value="reject">
+          <button class="btn danger small" type="submit">Reject</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No pending admin accounts.</p>
+{% endif %}
+{% endblock %}

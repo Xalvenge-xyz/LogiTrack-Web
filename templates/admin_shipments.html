@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Shipment Logs</h2>
+{% if shipments %}
+<section class="card mb">
+<div class = "table-container">
+<table>
+  <thead><tr><th>ID</th><th>Order</th><th>Status</th><th>Mode</th><th>Warehouse</th></tr></thead>
+  <tbody>
+    {% for s in shipments %}
+    <tr>
+      <td>{{ s.shipment_id }}</td>
+      <td>{{ s.order_id }}</td>
+      <td>{{ s.status }}</td>
+      <td>{{ s.mode }}</td>
+      <td>{{ s.warehouse_name or '' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+</section>
+{% else %}
+<p class="muted">No shipment logs.</p>
+{% endif %}
+{% endblock %}

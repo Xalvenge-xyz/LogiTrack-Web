@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Update Shipments</h2>
+{% if shipments %}
+<section class="card mb">
+<div class = "table-container">
+<table>
+  <thead><tr><th>Shipment</th><th>Order</th><th>Customer</th><th>Order Status</th><th>Mode</th><th>Shipment Status</th><th>Update</th></tr></thead>
+  <tbody>
+    {% for s in shipments %}
+    <tr>
+      <td>{{ s.shipment_id }}</td>
+      <td>{{ s.order_id }}</td>
+      <td>{{ s.customer_name }}</td>
+      <td>{{ s.order_status }}</td>
+      <td>{{ s.mode }}</td>
+      <td>{{ s.shipment_status }}</td>
+      <td>
+        <form method="post" class="inline">
+          <input type="hidden" name="shipment_id" value="{{ s.shipment_id }}">
+          <select name="status">
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+          </select>
+          <button class="btn small" type="submit">Save</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+</selection>
+{% else %}
+<p class="muted">No shipments to update.</p>
+{% endif %}
+{% endblock %}

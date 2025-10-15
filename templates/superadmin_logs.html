@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>System Logs</h2>
+<section class="card mt">
+  {% if logs %}
+  <div class = "table-container">
+  <table>
+    <thead><tr><th>ID</th><th>User</th><th>Action</th><th>Date</th></tr></thead>
+    <tbody>
+      {% for l in logs %}
+      <tr><td>{{ l.log_id }}</td><td>{{ l.staff_name }}</td><td>{{ l.action }}</td><td>{{ l.log_date }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+    </div>
+  {% else %}<p class="muted">No logs yet.</p>{% endif %}
+</section>
+{% endblock %}

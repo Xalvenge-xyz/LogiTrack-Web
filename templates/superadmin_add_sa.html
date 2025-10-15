@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card" style="max-width:640px;margin:6vh auto">
+  <h2>Add Super Admin</h2>
+  <form method="post" class="form">
+    <label>Full Name<input required name="name"></label>
+    <label>Email<input required type="email" name="email"></label>
+    <label>Password<input required type="password" name="password"></label>
+    <label>Contact<input name="contact"></label>
+    <button class="btn" type="submit">Add Super Admin</button>
+  </form>
+  {% if error %}<div class="alert error mt">{{ error }}</div>{% endif %}
+  {% if message %}<div class="alert mt">{{ message }}</div>{% endif %}
+</section>
+{% endblock %}

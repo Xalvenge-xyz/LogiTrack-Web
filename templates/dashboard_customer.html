@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="brand">Customer Dashboard LogiTrak</h2>
+<section class="card">
+  <h3>Create Delivery Order</h3>
+  <form method="post" action="{{ url_for('create_order') }}" class="form grid two">
+    <label>Pickup Address<input required name="pickup"></label>
+    <label>Drop-off Address<input required name="dropoff"></label>
+    <label>Package Description<input required name="description"></label>
+    <label>Weight (kg)<input required type="number" step="0.01" name="weight"></label>
+    <label>Size
+      <select name="size">
+        <option>Small</option>
+        <option>Medium</option>
+        <option>Large</option>
+      </select>
+    </label>
+    <label>Delivery Type
+      <select name="delivery_type">
+        <option>Standard</option>
+        <option>Express</option>
+      </select>
+    </label>
+    <label>Payment Method
+      <select name="payment_method">
+        <option>Cash on Delivery</option>
+        <option>E-Wallet</option>
+      </select>
+    </label>
+    <div class="col-span-2">
+      <button class="btn" type="submit">Create Order</button>
+    </div>
+  </form>
+</section>
+
+<section class="card mt">
+    <h3>Active Orders</h3>
+    {% if active_orders %}
+    <div class = "table-container">
+    <table>
+      <thead><tr><th>Tracking #</th><th>Pickup</th><th>Drop-off</th><th>Package</th><th>Fee</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for o in active_orders %}
+        <tr>
+          <td>{{ o.tracking_number }}</td>
+          <td>{{ o.pickup_address }}</td>
+          <td>{{ o.dropoff_address }}</td>
+          <td>{{ o.package_desc }}</td>
+          <td>₱{{ '%.2f'|format(o.estimated_fee) }}</td>
+          <td>{{ o.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}<p class="muted">No active orders.</p>{% endif %}
+</section>
+<section class="card mt">
+    <h3>Track Shipments</h3>
+    {% if shipments %}
+    <div class = "table-container">
+    <table>
+      <thead><tr><th>Tracking #</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for s in shipments %}
+        <tr><td>{{ s.tracking_number }}</td><td>{{ s.status }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}<p class="muted">No shipments yet.</p>{% endif %}
+</section>
+
+<section class="card mt">
+  <h3>Order History</h3>
+  {% if history %}
+  <div class = "table-container">
+  <table>
+    <thead><tr><th>Tracking #</th><th>Pickup</th><th>Drop-off</th><th>Package</th><th>Fee</th></tr></thead>
+    <tbody>
+      {% for o in history %}
+      <tr>
+        <td>{{ o.tracking_number }}</td>
+        <td>{{ o.pickup_address }}</td>
+        <td>{{ o.dropoff_address }}</td>
+        <td>{{ o.package_desc }}</td>
+        <td>₱{{ '%.2f'|format(o.estimated_fee) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}<p class="muted">No completed deliveries.</p>{% endif %}
+</section>
+{% endblock %}

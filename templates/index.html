@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section">
+  <div class="hero-copy">
+    <h1 class="headline">Move anything, anywhere.</h1>
+    <p class="sub">A modern logistics platform for customers, staff, admins, and super admins.</p>
+    <div class="cta">
+      <a class="btn pulse" href="{{ url_for('login') }}">Get started</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="orb"></div>
+    <div class="mesh"></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Staff / Admin Accounts</h2>
+
+<table>
+  <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr>
+  {% for acc in accounts %}
+    <tr>
+      <td>{{ acc['acc_id'] }}</td>
+      <td>{{ acc['acc_name'] }}</td>
+      <td>{{ acc['acc_email'] }}</td>
+      <td>{{ acc['acc_role'] }}</td>
+      <td>{{ acc['acc_status'] }}</td>
+    </tr>
+  {% endfor %}
+</table>
+{% endblock %}

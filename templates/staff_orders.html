@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Pending Orders</h2>
+{% if pending_orders %}
+<section class="card mt">
+<div class = "table-container">
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Customer</th><th>Pickup</th><th>Drop-off</th><th>Package</th><th>Weight</th><th>Size</th><th>Delivery</th><th>Fee</th><th>Assign</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for o in pending_orders %}
+    <tr>
+      <td>{{ o.order_id }}</td>
+      <td>{{ o.customer_name }}</td>
+      <td>{{ o.pickup_address }}</td>
+      <td>{{ o.dropoff_address }}</td>
+      <td>{{ o.package_desc }}</td>
+      <td>{{ o.weight }}</td>
+      <td>{{ o.size }}</td>
+      <td>{{ o.delivery_type }}</td>
+      <td>₱{{ '%.2f'|format(o.estimated_fee) }}</td>
+      <td>
+        <form method="post" class="inline">
+          <input type="hidden" name="order_id" value="{{ o.order_id }}">
+          <select name="warehouse_id" required>
+            {% for w in warehouses %}
+              <option value="{{ w.warehouse_id }}">{{ w.warehouse_name }} ({{ w.warehouse_location }})</option>
+            {% endfor %}
+          </select>
+          <select name="mode">
+            <option>Truck</option>
+            <option>Plane</option>
+            <option>Boat</option>
+          </select>
+          <button class="btn small" type="submit">Approve</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+</section>
+{% else %}
+<p class="muted">No pending orders.</p>
+{% endif %}
+{% endblock %}
